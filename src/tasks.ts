@@ -1,4 +1,3 @@
-const inutile = 42;
 import { randomUUID } from "node:crypto";
 
 export interface Task {
