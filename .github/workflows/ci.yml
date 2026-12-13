@@ -29,7 +29,12 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
       - run: npm ci
-      - run: npm test
+      - run: npm run test:coverage
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: couverture-node-${{ matrix.node-version }}
+          path: coverage/
   integration:
     runs-on: ubuntu-latest
     services:
